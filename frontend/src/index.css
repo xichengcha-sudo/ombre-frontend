@@ -1,0 +1,311 @@
+/* ============================================================
+   Ombre Console - 全局样式
+   洞穴火光主题 + CRT 扫描线效果
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- CSS 变量 ---------- */
+:root {
+  /* 背景色 */
+  --bg-base: #1a1a1a;
+  --bg-panel: #232320;
+  --bg-surface: #2d2a26;
+  --bg-user-msg: #2a2824;
+  --bg-ai-msg: #353028;
+  --bg-fire-glow: rgba(255, 160, 60, 0.08);
+
+  /* 文字色 */
+  --text-primary: #f0e6d3;
+  --text-secondary: #8a8278;
+  --text-accent: #d4a030;
+  --text-fire: #ff9e3b;
+  --text-cyan: #5ec4d9;
+
+  /* 边框 */
+  --border-base: #3d3830;
+  --border-active: #d4a030;
+
+  /* CRT */
+  --crt-scanline: rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- 全局基础 ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'VT323', monospace;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- CRT 扫描线效果 ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--crt-scanline) 0px,
+    var(--crt-scanline) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ---------- 自定义滚动条 ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-base);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4d4840;
+}
+
+/* ---------- 选中文字 ---------- */
+::selection {
+  background: rgba(212, 160, 48, 0.3);
+  color: var(--text-primary);
+}
+
+/* ---------- 输入框基础样式 ---------- */
+input, textarea {
+  font-family: 'VT323', monospace;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-base);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 2px rgba(212, 160, 48, 0.15);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+/* ---------- 按钮基础 ---------- */
+button {
+  font-family: 'VT323', monospace;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+}
+
+/* ---------- 链接 ---------- */
+a {
+  color: var(--text-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--text-fire);
+  text-decoration: underline;
+}
+
+/* ---------- 消息气泡 ---------- */
+.msg-bubble {
+  border-radius: 6px;
+  padding: 12px 16px;
+  word-break: break-word;
+  position: relative;
+}
+
+.msg-bubble-user {
+  background: var(--bg-user-msg);
+  border: 1px solid var(--border-base);
+}
+
+.msg-bubble-ai {
+  background: var(--bg-ai-msg);
+  border: 1px solid #3d3830;
+}
+
+/* ---------- 打字光标动画 ---------- */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typing-cursor::after {
+  content: "\258B";
+  color: var(--text-accent);
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+/* ---------- 消息淡入动画 ---------- */
+@keyframes msgFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.msg-enter {
+  animation: msgFadeIn 0.3s ease-out forwards;
+}
+
+/* ---------- 流光效果 ---------- */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--text-accent) 0%,
+    var(--text-fire) 50%,
+    var(--text-accent) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ---------- 思考链区域 ---------- */
+.reasoning-box {
+  background: rgba(94, 196, 217, 0.06);
+  border-left: 2px solid var(--text-cyan);
+  border-radius: 0 4px 4px 0;
+  padding: 8px 12px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-cyan);
+}
+
+/* ---------- 下拉框 ---------- */
+select {
+  font-family: 'VT323', monospace;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-base);
+  border-radius: 4px;
+  padding: 4px 8px;
+  outline: none;
+  cursor: pointer;
+}
+
+select:focus {
+  border-color: var(--border-active);
+}
+
+select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* ---------- 分隔线 ---------- */
+hr {
+  border: none;
+  border-top: 1px solid var(--border-base);
+  margin: 8px 0;
+}
+
+/* ---------- 工具按钮 ---------- */
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.tool-btn:hover {
+  background: rgba(212, 160, 48, 0.1);
+  color: var(--text-accent);
+}
+
+/* ---------- 面板 ---------- */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-base);
+  border-radius: 6px;
+}
+
+/* ---------- 开关按钮 ---------- */
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-base);
+  transition: all 0.2s;
+}
+
+.toggle-btn:hover {
+  border-color: var(--border-active);
+  color: var(--text-accent);
+}
+
+.toggle-btn.active {
+  background: var(--bg-fire-glow);
+  border-color: var(--border-active);
+  color: var(--text-accent);
+}
+
+/* ---------- StackChan 控制按钮 ---------- */
+.stack-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.stack-btn:hover {
+  background: rgba(212, 160, 48, 0.1);
+  color: var(--text-fire);
+}
